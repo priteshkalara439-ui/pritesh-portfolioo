@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pritesh Kalara | Video Editor Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #050505;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 0, 90, 0.25), transparent 30%),
+        radial-gradient(circle at 80% 10%, rgba(255, 174, 0, 0.18), transparent 28%),
+        radial-gradient(circle at 50% 90%, rgba(0, 132, 255, 0.2), transparent 28%);
+      z-index: -2;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(5, 5, 5, 0.65);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 22px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: #ffb703; }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      font-size: 14px;
+      color: #d6d6d6;
+    }
+
+    .nav-links a:hover { color: #ffb703; }
+
+    section {
+      max-width: 1180px;
+      margin: auto;
+      padding: 110px 22px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 9px 15px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 50px;
+      color: #ffb703;
+      background: rgba(255,255,255,0.05);
+      margin-bottom: 24px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    h1 {
+      font-size: clamp(46px, 8vw, 92px);
+      line-height: 0.95;
+      letter-spacing: -4px;
+      margin-bottom: 24px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, #ffb703, #ff005c, #ffffff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: #cfcfcf;
+      max-width: 610px;
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 34px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      padding: 15px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .btn-primary {
+      background: #ffb703;
+      color: #080808;
+    }
+
+    .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(255,183,3,0.28); }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+
+    .hero-card {
+      min-height: 460px;
+      border-radius: 34px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03)),
+        url('https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=80') center/cover;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.55);
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.82), transparent 55%);
+    }
+
+    .card-text {
+      position: absolute;
+      bottom: 28px;
+      left: 28px;
+      right: 28px;
+      z-index: 2;
+    }
+
+    .card-text h3 { font-size: 26px; margin-bottom: 10px; }
+    .card-text p { color: #cfcfcf; line-height: 1.6; }
+
+    .section-title {
+      font-size: clamp(34px, 5vw, 58px);
+      letter-spacing: -2px;
+      margin-bottom: 18px;
+    }
+
+    .section-subtitle {
+      color: #bdbdbd;
+      max-width: 700px;
+      line-height: 1.8;
+      margin-bottom: 46px;
+    }
+
+    .reel-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .reel-tab {
+      padding: 24px 20px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255,183,3,0.12), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,183,3,0.22);
+      transition: 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reel-tab::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255,183,3,0.2), transparent 45%);
+      opacity: 0;
+      transition: 0.3s ease;
+    }
+
+    .reel-tab:hover {
+      transform: translateY(-7px);
+      border-color: rgba(255,183,3,0.7);
+    }
+
+    .reel-tab:hover::before { opacity: 1; }
+
+    .reel-tab h3 {
+      position: relative;
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .reel-tab p {
+      position: relative;
+      color: #c7c7c7;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .reel-category {
+      margin-top: 46px;
+      padding-top: 10px;
+    }
+
+    .reel-category h3 {
+      font-size: 28px;
+      margin-bottom: 18px;
+      color: #ffb703;
+    }
+
+    .reel-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .reel-preview {
+      display: block;
+      min-height: 300px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(255,183,3,0.18), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,183,3,0.22);
+      position: relative;
+      transition: 0.3s ease;
+    }
+
+    .reel-preview:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255,183,3,0.75);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+
+    .reel-preview::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(255,183,3,0.26), transparent 42%), linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.15));
+    }
+
+    .reel-preview-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+      z-index: 2;
+    }
+
+    .reel-preview-content span {
+      display: inline-flex;
+      width: fit-content;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,183,3,0.18);
+      color: #ffb703;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .reel-preview-content h4 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .reel-preview-content p {
+      color: #cfcfcf;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .box {
+      padding: 30px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.3s ease;
+    }
+
+    .box:hover {
+      transform: translateY(-8px);
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(255,183,3,0.45);
+    }
+
+    .box h3 {
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .box p, .box li {
+      color: #c7c7c7;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .box ul { list-style: none; }
+    .box li { margin-bottom: 10px; }
+    .box li::before { content: '✦ '; color: #ffb703; }
+
+    .experience {
+      display: grid;
+      gap: 20px;
+    }
+
+    .timeline-item {
+      padding: 28px;
+      border-left: 3px solid #ffb703;
+      background: rgba(255,255,255,0.055);
+      border-radius: 0 24px 24px 0;
+    }
+
+    .timeline-item h3 { font-size: 23px; margin-bottom: 8px; }
+    .timeline-item span { color: #ffb703; font-weight: 700; }
+    .timeline-item p { margin-top: 12px; color: #c7c7c7; line-height: 1.8; }
+
+    .contact-card {
+      text-align: center;
+      padding: 60px 30px;
+      border-radius: 34px;
+      background: linear-gradient(135deg, rgba(255,183,3,0.15), rgba(255,0,92,0.12), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .contact-card h2 {
+      font-size: clamp(34px, 5vw, 58px);
+      margin-bottom: 18px;
+      letter-spacing: -2px;
+    }
+
+    .contact-card p {
+      color: #d2d2d2;
+      max-width: 650px;
+      margin: 0 auto 30px;
+      line-height: 1.8;
+    }
+
+    footer {
+      padding: 28px;
+      text-align: center;
+      color: #999;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; padding-top: 140px; }
+      .grid { grid-template-columns: 1fr; }
+      .reel-tabs { grid-template-columns: 1fr; }
+      .reel-preview-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      h1 { letter-spacing: -2px; }
+      .hero-card { min-height: 360px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="grain"></div>
+
+  <header>
+    <nav>
+      <div class="logo">Pritesh<span>.</span></div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#reels">Reels</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div>
+      <div class="tag">Cinematic Video Editor</div>
+      <h1>Hi, I’m <span>Pritesh Kalara</span></h1>
+      <p>
+        I create cinematic reels, promotional edits, social media videos, and clean visual stories that help brands and creators stand out online.
+      </p>
+      <div class="buttons">
+        <a class="btn btn-primary" href="https://www.instagram.com/pritesh07.ae?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">View Instagram</a>
+        <a class="btn btn-outline" href="#contact">Contact Me</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="card-text">
+        <h3>Editing with emotion.</h3>
+        <p>Reels, ads, cinematic cuts, motion graphics, transitions, and color grading.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reels">
+    <h2 class="section-title">Reel Portfolio</h2>
+    <p class="section-subtitle">Click any reel preview to open the original Instagram reel. Categories are arranged for Jewellery, Informative, Transition Edit, and Wedding work.</p>
+
+    <div class="reel-tabs">
+      <a class="reel-tab" href="#jewellery-reels">
+        <h3>Jewellery</h3>
+        <p>Premium product reels with luxury feel, shine highlights, smooth close-ups, and elegant typography.</p>
+      </a>
+      <a class="reel-tab" href="#informative-reels">
+        <h3>Informative</h3>
+        <p>Educational reels with strong hooks, captions, icons, motion graphics, and clear message flow.</p>
+      </a>
+      <a class="reel-tab" href="#transition-reels">
+        <h3>Transition Edit</h3>
+        <p>Trendy transition edits with beat sync, speed ramps, masking, and smooth cinematic movement.</p>
+      </a>
+      <a class="reel-tab" href="#wedding-reels">
+        <h3>Wedding</h3>
+        <p>Emotional wedding reels with cinematic color grading, soft moments, music flow, and storytelling.</p>
+      </a>
+    </div>
+
+    <div class="reel-category" id="jewellery-reels">
+      <h3>Jewellery Reels</h3>
+      <div class="reel-preview-grid">
+        <a class="reel-preview" href="https://www.instagram.com/reel/DVFt9hYk-k7/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Jewellery</span><h4>Reel 01</h4><p>Click to view on Instagram</p></div></a>
+        <a class="reel-preview" href="https://www.instagram.com/reel/DVAinn6iDwj/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Jewellery</span><h4>Reel 02</h4><p>Click to view on Instagram</p></div></a>
+        <a class="reel-preview" href="https://www.instagram.com/reel/DUuD59Zk_R5/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Jewellery</span><h4>Reel 03</h4><p>Click to view on Instagram</p></div></a>
+        <a class="reel-preview" href="https://www.instagram.com/reel/DT7DQBvCDgM/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Jewellery</span><h4>Reel 04</h4><p>Click to view on Instagram</p></div></a>
+        <a class="reel-preview" href="https://www.instagram.com/reel/DVSjAS7k2L4/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Jewellery</span><h4>Reel 05</h4><p>Click to view on Instagram</p></div></a>
+      </div>
+    </div>
+
+    <div class="reel-category" id="informative-reels">
+      <h3>Informative Reels</h3>
+      <div class="reel-preview-grid">
+        <a class="reel-preview" href="https://www.instagram.com/reel/DWRIJDxE0IK/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Informative</span><h4>Reel 01</h4><p>Click to view on Instagram</p></div></a>
+        <a class="reel-preview" href="https://www.instagram.com/reel/DWLSsnUjPzg/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Informative</span><h4>Reel 02</h4><p>Click to view on Instagram</p></div></a>
+        <a class="reel-preview" href="https://www.instagram.com/reel/DWf6VJ2E4Jq/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Informative</span><h4>Reel 03</h4><p>Click to view on Instagram</p></div></a>
+        <a class="reel-preview" href="https://www.instagram.com/reel/DWk-vKYCUj8/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Informative</span><h4>Reel 04</h4><p>Click to view on Instagram</p></div></a>
+      </div>
+    </div>
+
+    <div class="reel-category" id="transition-reels">
+      <h3>Transition Edit Reels</h3>
+      <div class="reel-preview-grid">
+        <a class="reel-preview" href="https://www.instagram.com/reel/DTVQK2FkTBb/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Transition</span><h4>Reel 01</h4><p>Click to view on Instagram</p></div></a>
+        <a class="reel-preview" href="https://www.instagram.com/reel/DUChz2ADD4K/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Transition</span><h4>Reel 02</h4><p>Click to view on Instagram</p></div></a>
+        <a class="reel-preview" href="https://www.instagram.com/reel/DP-8_I7khgx/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Transition</span><h4>Reel 03</h4><p>Click to view on Instagram</p></div></a>
+        <a class="reel-preview" href="https://www.instagram.com/reel/DVFub78Esul/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Transition</span><h4>Reel 04</h4><p>Click to view on Instagram</p></div></a>
+        <a class="reel-preview" href="https://www.instagram.com/reel/DJ8uKa9qoya/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Transition</span><h4>Reel 05</h4><p>Click to view on Instagram</p></div></a>
+        <a class="reel-preview" href="https://www.instagram.com/reel/DPLcicjjHjo/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Transition</span><h4>Reel 06</h4><p>Click to view on Instagram</p></div></a>
+      </div>
+    </div>
+
+    <div class="reel-category" id="wedding-reels">
+      <h3>Wedding Reels</h3>
+      <div class="reel-preview-grid">
+        <a class="reel-preview" href="https://www.instagram.com/reel/DXYhaihkq2-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Wedding</span><h4>Reel 01</h4><p>Click to view on Instagram</p></div></a>
+        <a class="reel-preview" href="https://www.instagram.com/reel/DXWNzOJEppw/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Wedding</span><h4>Reel 02</h4><p>Click to view on Instagram</p></div></a>
+        <a class="reel-preview" href="https://www.instagram.com/reel/DU0aJo6iIJ6/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Wedding</span><h4>Reel 03</h4><p>Click to view on Instagram</p></div></a>
+        <a class="reel-preview" href="https://www.instagram.com/reel/DU8IYF-jcl0/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"><div class="reel-preview-content"><span>Wedding</span><h4>Reel 04</h4><p>Click to view on Instagram</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2 class="section-title">Services</h2>
+    <p class="section-subtitle">Professional editing services for creators, businesses, events, and social media brands.</p>
+    <div class="grid">
+      <div class="box">
+        <h3>Reel Editing</h3>
+        <p>Fast-paced Instagram reels with hooks, captions, transitions, music sync, and motion graphics.</p>
+      </div>
+      <div class="box">
+        <h3>Promotional Videos</h3>
+        <p>Clean brand videos, course ads, business promos, and product-focused edits for social media.</p>
+      </div>
+      <div class="box">
+        <h3>Cinematic Edits</h3>
+        <p>Emotional storytelling edits with cinematic color grading, sound design, and smooth pacing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <p class="section-subtitle">A mix of creative storytelling, editing flow, design sense, and technical post-production skills.</p>
+    <div class="grid">
+      <div class="box">
+        <h3>Editing</h3>
+        <ul>
+          <li>Instagram Reels</li>
+          <li>YouTube Shorts</li>
+          <li>Wedding & Event Edits</li>
+          <li>Social Media Ads</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Post Production</h3>
+        <ul>
+          <li>Color Grading</li>
+          <li>Sound Design</li>
+          <li>Transitions</li>
+          <li>Motion Graphics</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Tools</h3>
+        <ul>
+          <li>After Effects</li>
+          <li>Premiere Pro</li>
+          <li>Photoshop</li>
+          <li>CapCut</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 class="section-title">Experience</h2>
+    <p class="section-subtitle">My editing journey focuses on making videos look premium, engaging, and scroll-stopping.</p>
+    <div class="experience">
+      <div class="timeline-item">
+        <h3>Video Editor <span>— Social Media Content</span></h3>
+        <p>Creating reels, promotional videos, cinematic edits, and motion graphic content for Instagram and digital platforms.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Creative Editing <span>— Brand & Course Ads</span></h3>
+        <p>Editing high-retention videos with strong hooks, clean typography, professional pacing, and call-to-action based structure.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Cinematic Storytelling <span>— Personal Projects</span></h3>
+        <p>Working on cinematic visuals, lighting-focused edits, smooth transitions, and emotional video storytelling.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-card">
+      <h2>Let’s Create Something Cinematic</h2>
+      <p>Want a reel, promo video, or cinematic edit? Connect with me on Instagram and let’s discuss your project.</p>
+      <a class="btn btn-primary" href="https://www.instagram.com/pritesh07.ae?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">Message on Instagram</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Pritesh Kalara. All Rights Reserved.
+  </footer>
+</body>
+</html>
